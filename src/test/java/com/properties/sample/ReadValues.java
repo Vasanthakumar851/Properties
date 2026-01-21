@@ -1,28 +1,27 @@
 package com.properties.sample;
 
 import java.io.File;
-import java.io.FileReader;
+import java.io.FileInputStream;
 import java.util.Properties;
-import java.util.Set;
 
 public class ReadValues {
 	
 	public static void main(String[] args) throws Exception {
-		File file=new File("D:\\SampleTaskLatest\\Properties\\src\\test\\resources\\prop\\config.properties");
-		FileReader fileReader=new FileReader(file);
+		File file=new File("D:\\SampleTaskLatest\\Properties\\src\\test\\resources\\prop\\config1.properties");
+		FileInputStream reader=new FileInputStream(file);
 		
 		Properties properties=new Properties();
-		properties.load(fileReader);
+		properties.load(reader);
 		
-		Set<String> stringPropertyNames = properties.stringPropertyNames();
+		Object object = properties.get("Url");
+		String pass = properties.getProperty("userName");
+		String user = properties.getProperty("userName", "Vasanth");
 		
-		Object object = properties.get("username");
-		String property = properties.getProperty("pass");
+		System.out.println("Url: "+ object);
+		System.out.println("Password: "+ pass);
+		System.out.println("UserName: "+ user);
 		
 		
-		System.out.println(object);
-		System.out.println(property);
-		System.out.println(properties.get("url").toString());
 		
 	}
 	
